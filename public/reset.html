@@ -1,0 +1,28 @@
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+<div class="card">
+  <h2>Reset Password</h2>
+
+  <input id="email" placeholder="Email">
+
+  <button onclick="reset()">Send Reset Email</button>
+</div>
+
+<script type="module">
+import { auth, sendPasswordResetEmail } from "./firebase.js";
+
+window.reset = async () => {
+  const email = document.getElementById("email").value;
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    alert("Reset email sent");
+  } catch (err) {
+    alert(err.message);
+  }
+};
+</script>

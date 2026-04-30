@@ -1,0 +1,65 @@
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<div class="card">
+    <h2>Login</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button id="loginBtn">Login</button>
+  <button id="resendBtn">Resend Verification Email</button>
+  <button id="resetBtn">Forgot Password</button>
+</div>
+
+<script type="module">
+import {
+  auth,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendEmailVerification
+} from "./firebase.js";
+
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+
+/* LOGIN */
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  try {
+    const userCred = await signInWithEmailAndPassword(
+      auth,
+      emailInput.value,
+      passwordInput.value
+    );
+
+    if (!userCred.user.emailVerified) {
+      alert("Verify your email first!");
+      return;
+    }
+
+    window.location.href = "dashboard.html";
+
+  } catch (err) {
+    alert(err.message);
+  }
+});
+
+/* RESET */
+document.getElementById("resetBtn").addEventListener("click", async () => {
+  await sendPasswordResetEmail(auth, emailInput.value);
+  alert("Reset email sent");
+});
+
+/* RESEND */
+document.getElementById("resendBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Login first");
+    return;
+  }
+
+  await sendEmailVerification(user);
+  alert("Verification email sent");
+});
+</script>

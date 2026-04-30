@@ -1,0 +1,37 @@
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<div class="card">
+    <h2>Register</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="register()">Register</button>
+</div>
+
+<script type="module">
+import { auth, createUserWithEmailAndPassword, sendEmailVerification } from "./firebase.js";
+
+window.register = async () => {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if (password.length < 8) {
+    alert("Password must be at least 8 characters");
+    return;
+  }
+
+  try {
+    const user = await createUserWithEmailAndPassword(auth, email, password);
+
+    await sendEmailVerification(user.user);
+
+    alert("Registered! Check your email.");
+    window.location.href = "login.html";
+
+  } catch (err) {
+    alert(err.message);
+  }
+};
+</script>
